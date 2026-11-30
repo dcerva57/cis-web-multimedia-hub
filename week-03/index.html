@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 3 – melonJS Platformer + Pac-Man Canvas</title>
+  <style>
+    body { margin: 0; background: #0b0b1a; color: #eee; font-family: system-ui, sans-serif; }
+    header { padding: 10px 16px; border-bottom: 1px solid #333; }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 4px 0 0; font-size: 13px; color: #aaa; }
+    main { display: flex; gap: 16px; padding: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .panel { background: #14142b; border: 1px solid #2a2a55; border-radius: 8px; padding: 10px; }
+    .panel h2 { margin: 0 0 8px; font-size: 14px; color: #ffd600; }
+    #screen canvas { display: block; }
+    #pacman { display: block; background: #000; }
+    #pacCoords, .hint { font: 12px monospace; color: #9cf; margin-top: 6px; }
+    table { border-collapse: collapse; font: 12px monospace; }
+    th, td { border: 1px solid #2a2a55; padding: 3px 8px; text-align: right; }
+    th { color: #ffd600; } td:first-child, th:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Week 3 · Pac-Man Scratch → Canvas, and a melonJS Platformer</h1>
+    <p>Platformer: ← → move, ↑ / Space jump, Enter start. &nbsp; Pac-Man: W A S D.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>melonJS workspace (platformer)</h2>
+      <div id="screen"></div>
+    </section>
+    <section class="panel">
+      <h2>Plain HTML5 canvas (Pac-Man port)</h2>
+      <canvas id="pacman" width="300" height="300"></canvas>
+      <div id="pacCoords">Pac-Man: –</div>
+    </section>
+    <section class="panel">
+      <h2>Actor state table (live coordinates)</h2>
+      <table>
+        <thead><tr><th>renderer</th><th>actor</th><th>x</th><th>y</th><th>state</th></tr></thead>
+        <tbody id="actorTable"></tbody>
+      </table>
+      <div class="hint">Updated 10×/sec from both renderers.</div>
+    </section>
+  </main>
+  <script type="module" src="/src/index.js"></script>
+</body>
+</html>
