@@ -13,7 +13,10 @@
     .panel { background: #14142b; border: 1px solid #2a2a55; border-radius: 8px; padding: 10px; }
     .panel h2 { margin: 0 0 8px; font-size: 14px; color: #ffd600; }
     #screen canvas { display: block; }
-    #pacman { display: block; background: #000; }
+    #pacman { display: block; background: #000; outline: none; border: 2px solid transparent; }
+    #pacman:focus { border-color: #ffd600; }
+    .controls { margin-bottom: 6px; }
+    .controls button { background: #222244; color: #fff; border: 1px solid #444; border-radius: 4px; padding: 3px 10px; cursor: pointer; }
     #pacCoords, .hint { font: 12px monospace; color: #9cf; margin-top: 6px; }
     table { border-collapse: collapse; font: 12px monospace; }
     th, td { border: 1px solid #2a2a55; padding: 3px 8px; text-align: right; }
@@ -23,7 +26,7 @@
 <body>
   <header>
     <h1>Week 3 · Pac-Man Scratch → Canvas, and a melonJS Platformer</h1>
-    <p>Platformer: ← → move, ↑ / Space jump, Enter start. &nbsp; Pac-Man: W A S D.</p>
+    <p>Platformer: ← → move, ↑ / Space jump, Enter start. &nbsp; Pac-Man: click its canvas then use arrow keys (or W A S D anytime), R restarts.</p>
   </header>
   <main>
     <section class="panel">
@@ -31,8 +34,12 @@
       <div id="screen"></div>
     </section>
     <section class="panel">
-      <h2>Plain HTML5 canvas (Pac-Man port)</h2>
-      <canvas id="pacman" width="300" height="300"></canvas>
+      <h2>Plain HTML5 canvas (Pac-Man port of Pacmann_fix.sb3)</h2>
+      <div class="controls">
+        <button id="greenFlag" title="Green flag (restart)">▶ Green flag</button>
+        <button id="stopSign" title="Stop">■ Stop</button>
+      </div>
+      <canvas id="pacman" width="480" height="360" tabindex="0"></canvas>
       <div id="pacCoords">Pac-Man: –</div>
     </section>
     <section class="panel">

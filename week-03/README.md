@@ -3,7 +3,7 @@
 This app has two parts that run side by side on one page:
 
 1. **A melonJS platformer** with two states: a title screen (`MENU`) and the game (`PLAY`). You collect every pellet and avoid ghosts and spikes.
-2. **A Pac-Man port from Scratch** drawn on a plain HTML5 `<canvas>`. Every shape is drawn by hand with `arc`, `lineTo` and `strokeRect`. It shows live coordinates.
+2. **A Pac-Man port of `Pacmann_fix.sb3`** drawn on a plain HTML5 `<canvas>`. It uses the same maze, sprites, rules and coordinates as the Scratch project, and shows them live.
 
 A shared **actor state table** sits next to them. It lists live x/y values from both renderers.
 
@@ -22,7 +22,7 @@ Then open the URL that Vite prints, usually http://localhost:5173.
 | Game | Controls |
 |---|---|
 | Platformer | ← → to move, ↑ or Space to jump, Enter to start or continue |
-| Pac-Man | W A S D |
+| Pac-Man | click the Pac-Man canvas, then use the arrow keys (W A S D also work). R or ▶ restarts |
 
 ## Project structure (melonJS boilerplate layout)
 
@@ -30,6 +30,7 @@ Then open the URL that Vite prints, usually http://localhost:5173.
 week-3/
 ├── index.html               # page with both canvases + actor table
 ├── package.json             # npm scripts: dev / build / preview
+├── scratch/                 # original Pacmann_fix.sb3 + scripts.txt dump
 ├── public/data/
 │   ├── img/                 # tile, player, ghost, coin, spikes (.png)
 │   └── sfx/                 # jump, coin, die, win (.wav)
@@ -59,17 +60,23 @@ week-3/
 - `touches()` is the same grid-overlap test as the book's `Level.prototype.touches`.
 - The player physics follow the book's approach: move along one axis, cancel the move if it hits a wall, and jump only when blocked from below.
 
-## Scratch → JavaScript mapping (Pac-Man)
+## Scratch → JavaScript mapping (from `scratch/Pacmann_fix.sb3`)
 
-| Scratch block | JavaScript |
-|---|---|
-| when green flag clicked | `reset(true)` |
-| forever | `requestAnimationFrame(loop)` |
-| when [key] pressed → point in direction | `keydown` listener sets `pac.next` |
-| move (n) steps | `move()` → whole-pixel `stepOnePixel()` |
-| if touching wall → move back | `if (!canGo(a, a.dir)) a.dir = "none"` |
-| if touching pellet → change score | `grid[cy][cx] = " "; score += 10` |
-| if touching Ghost → change lives by -1 | distance check → `lives--` |
+The original project is in `scratch/Pacmann_fix.sb3`. A text dump of every block is in `scratch/scripts.txt`. The port in `src/js/pacman/pacman.js` keeps Scratch coordinates (x −240..240, y −180..180), so the numbers on the page match the Scratch editor exactly. It ticks at 30 Hz, the same rate as Scratch.
+
+| Sprite | Scratch blocks | JavaScript |
+|---|---|---|
+| Stage | when flag clicked → GAME_STATE = READY, wait 1, PLAYING | `greenFlag()`, `stageTick()` |
+| Stage | wait until score = total_pellets → YOU WIN, broadcast EndGame | `stageTick()` → `broadcastEndGame()` |
+| Pellet | custom block: 9×12 loop, clone if not touching blue | loop in `greenFlag()` pushes into `pellets[]` |
+| Pellet (clone) | wait until touching Pacman → score +1, delete clone | `pelletsTick()` |
+| Pacman | forever: if right arrow → point 90, change x by 4, if touching blue change x by −4 … | `pacmanTick()` → `tryMove()` |
+| Blinky | at grid point, pick random 1–3 = 1 → choose direction | `blinkyTick()` |
+| Blinky | Sensor costume touching blue → choose direction, else move 4 | `sensorTouchesBlue()` + `chooseDirection()` |
+| Blinky | touching Pacman → GAME OVER, broadcast EndGame | circle-vs-box test in `blinkyTick()` |
+| All | when I receive EndGame → hide; stage switches backdrop, stop all | `broadcastEndGame()` |
+
+The canvas tests for "touching color #0000ff" with geometry, using the wall tiles from the Maze backdrop. The Pac-Man and Ghost costumes are drawn from their original SVG path data with `Path2D`.
 
 ## Submitting
 
